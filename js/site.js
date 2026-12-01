@@ -237,7 +237,9 @@ document.querySelectorAll("form[data-enquiry]").forEach((form) => {
       "",
       String(data.get("message") || ""),
     ];
-    window.location.href = `mailto:hello@adfinityglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    const link = document.createElement("a");
+    link.href = `mailto:hello@adfinityglobal.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+    link.click();
   });
 });
 
