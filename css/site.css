@@ -70,6 +70,7 @@ strong { font-weight: 600; }
   line-height: 1.03;
   text-wrap: balance;
 }
+#welcome-heading:focus { outline: none; }
 .welcome-message p {
   margin-top: 14px;
   color: var(--muted);
