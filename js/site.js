@@ -251,6 +251,73 @@ if (motionOk) {
   window.addEventListener("load", updateMotion, { once: true });
 }
 
+const brochureDialog = document.querySelector("[data-brochure-dialog]");
+if (brochureDialog) {
+  const brochureForm = brochureDialog.querySelector("[data-brochure-request]");
+  const submit = brochureForm.querySelector('button[type="submit"]');
+  const close = brochureDialog.querySelector("[data-brochure-close]");
+  const status = brochureDialog.querySelector('[role="status"]');
+  const download = brochureDialog.querySelector("[data-brochure-download]");
+  const title = brochureDialog.querySelector("h2");
+  let selectedPdf;
+
+  document.querySelectorAll("[data-brochure][data-brochure-pdf]").forEach((card) => {
+    const { brochure: product, brochurePdf: pdf } = card.dataset;
+    if (!pdf) return;
+
+    const button = card.querySelector("[data-brochure-open]");
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      selectedPdf = pdf;
+      brochureForm.reset();
+      brochureForm.hidden = false;
+      brochureForm.elements.product.value = product;
+      brochureForm.elements.subject.value = `Adfinity brochure request – ${product}`;
+      title.textContent = `Download the ${product} brochure`;
+      status.textContent = "";
+      download.hidden = true;
+      download.removeAttribute("href");
+      download.textContent = `Download ${product} PDF`;
+      brochureDialog.showModal();
+    });
+  });
+
+  close.addEventListener("click", () => brochureDialog.close());
+  brochureDialog.addEventListener("cancel", (event) => {
+    if (submit.disabled) event.preventDefault();
+  });
+
+  brochureForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (submit.disabled || !selectedPdf || brochureForm.hidden) return;
+
+    submit.disabled = true;
+    close.disabled = true;
+    status.textContent = "Sending your request…";
+    try {
+      const response = await fetch(brochureForm.action, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(brochureForm))),
+        signal: AbortSignal.timeout(15000),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error("Brochure request failed");
+
+      brochureForm.hidden = true;
+      status.textContent = "Thank you. Your brochure is ready to download.";
+      download.href = selectedPdf;
+      download.hidden = false;
+      download.focus();
+    } catch {
+      status.textContent = "We couldn’t send your request. Please try again.";
+    } finally {
+      submit.disabled = false;
+      close.disabled = false;
+    }
+  });
+}
+
 document.querySelectorAll("form[data-enquiry]").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();

@@ -936,6 +936,67 @@ details.service summary::-webkit-details-marker { display: none; }
   gap: 14px;
 }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.brochure-section { background: var(--accent-soft); }
+.brochure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 2vw, 22px);
+  margin-top: 32px;
+}
+.brochure-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: start;
+  gap: 8px;
+  padding: clamp(20px, 3.5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.brochure-card h3 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.15; }
+.brochure-card .muted { max-width: 42ch; }
+.brochure-card .btn {
+  max-width: 100%;
+  margin-top: 10px;
+  cursor: pointer;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.875rem;
+}
+.brochure-card [hidden], .brochure-dialog [hidden] { display: none; }
+.brochure-note { margin-top: 16px; font-size: 0.9rem; }
+.brochure-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+#enquiry { scroll-margin-top: calc(var(--header) + 24px); }
+.brochure-dialog {
+  width: min(34rem, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.brochure-dialog::backdrop { background: rgb(28 25 23 / 65%); }
+.brochure-dialog-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.brochure-dialog h2 { font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.2; }
+.brochure-dialog form { display: grid; gap: 14px; margin-top: 18px; }
+.brochure-dialog form .btn { justify-self: start; }
+.brochure-dialog [role="status"]:not(:empty), .brochure-dialog [data-brochure-download] { margin-top: 16px; }
+@media (max-width: 640px) {
+  .brochure-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+}
 label { display: grid; gap: 6px; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 input, select, textarea {
   width: 100%;
