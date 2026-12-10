@@ -1,3 +1,31 @@
+const welcome = document.querySelector(".welcome-screen");
+const siteContent = document.getElementById("site-content");
+if (welcome && document.documentElement.hasAttribute("data-welcome-seen")) {
+  siteContent.inert = false;
+} else if (welcome) {
+  const continueButton = welcome.querySelector("button");
+  continueButton.hidden = false;
+  welcome.querySelector("#welcome-heading").focus();
+
+  continueButton.addEventListener("click", () => {
+    try {
+      sessionStorage.setItem("adfinity-welcome-seen", "1");
+    } catch {
+      // Continue on this page even when browser storage is unavailable.
+    }
+    document.documentElement.setAttribute("data-welcome-seen", "");
+    siteContent.inert = false;
+    const main = document.getElementById("main");
+    main.setAttribute("tabindex", "-1");
+    main.focus({ preventScroll: true });
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  });
+}
+
 const toggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
 const mast = document.querySelector(".mast");

@@ -5,10 +5,39 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Adfinity — Advancing Possibilities. Infinitely.</title>
   <meta name="description" content="Adfinity brings together media, technology, engineering, entertainment and next-generation smart systems to create stronger connections between people, businesses and possibilities.">
-  <link rel="stylesheet" href="css/site.css?v=5">
+  <link rel="stylesheet" href="css/site.css?v=15">
   <link rel="icon" href="assets/logo.png" type="image/png">
+  <style>
+    html:not([data-welcome-seen]) { overflow: hidden; }
+    html[data-welcome-seen] .welcome-screen { display: none; }
+  </style>
+  <script>
+    try {
+      if (sessionStorage.getItem("adfinity-welcome-seen") === "1") {
+        document.documentElement.setAttribute("data-welcome-seen", "");
+      }
+    } catch {
+      // Show the welcome screen when browser storage is unavailable.
+    }
+  </script>
 </head>
 <body>
+  <section class="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-heading">
+    <div class="welcome-card">
+      <div class="welcome-message">
+        <img class="welcome-logo" src="assets/logo.png" width="124" height="114" alt="Adfinity">
+        <h2 id="welcome-heading" tabindex="-1">Thank you for being part of our journey</h2>
+        <p>To our customers, partners and friends: thank you for being with us through the past decade.</p>
+        <p>Adfinity began with a single office in Bengaluru and one offering: Digital Out of Home solutions. Since then, we’ve grown into a team working across seven countries, with a manufacturing base in China. Along the way, we’ve had the privilege of working with some of the world’s leading organisations, including Accenture, Aramco, ADNOC, ENOC and Google, and supporting landmark events such as Expo 2020 Dubai and the FIFA World Cup Qatar 2022.</p>
+        <p>When we began, <em>Adfinity</em> brought together <em>advertising</em> and <em>infinity</em>—a name that captured the possibilities we saw ahead. Over the years, that idea has grown into our belief: <strong>Advancing Possibilities Infinitely.</strong> We’ve kept learning, evolving and finding new ways to move forward—and your trust has been part of every step.</p>
+        <p>As we look to the next chapter, we’re refreshing our website to reflect how far we’ve come and where we’re headed. The updates are happening in stages, so please continue exploring as we bring the new experience to life. <strong>Browse on to discover more about Adfinity.</strong></p>
+        <p>On behalf of <strong>Mammootty, Chairman</strong></p>
+        <button type="button" class="btn" hidden>Go to website <span aria-hidden="true">→</span></button>
+        <noscript><p>Enable JavaScript to continue to the website.</p></noscript>
+      </div>
+    </div>
+  </section>
+  <div id="site-content" inert>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="shell mast-bar">
@@ -124,6 +153,7 @@
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=20"></script>
+  </div>
+  <script src="js/site.js?v=22"></script>
 </body>
 </html>

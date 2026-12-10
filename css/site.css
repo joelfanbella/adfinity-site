@@ -36,6 +36,66 @@ h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-weight: 500; }
 strong { font-weight: 600; }
 
+.welcome-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  place-items: safe center;
+  padding: clamp(12px, 3vw, 40px);
+  background: rgb(24 19 16 / 68%);
+  backdrop-filter: blur(5px);
+}
+.welcome-card {
+  width: min(100%, 68rem);
+  overflow: hidden;
+  background: #fffcf7;
+  border: 1px solid rgb(255 255 255 / 55%);
+  border-radius: clamp(16px, 3vw, 28px);
+  box-shadow: 0 24px 84px rgb(24 19 16 / 36%);
+}
+.welcome-logo {
+  width: clamp(48px, 7vw, 70px);
+  height: auto;
+  margin-bottom: 20px;
+}
+.welcome-message { padding: clamp(22px, 4.6vw, 48px); }
+.welcome-message h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 4.6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+.welcome-message p {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: clamp(0.875rem, 1.3vw, 0.9875rem);
+  line-height: 1.55;
+}
+.welcome-message h2 + p {
+  margin-top: 18px;
+  color: var(--accent-ink);
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 700;
+}
+.welcome-message strong { color: var(--ink); font-weight: 800; }
+.welcome-message .btn {
+  gap: 18px;
+  margin-top: 24px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.welcome-message .btn span {
+  font-size: 1.15em;
+}
+.welcome-card button[hidden] { display: none; }
+
 .skip {
   position: absolute;
   left: 16px;
